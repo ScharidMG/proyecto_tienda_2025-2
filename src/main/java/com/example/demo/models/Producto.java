@@ -21,7 +21,7 @@ public class Producto {
 
     private double precio;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "tipo_id", referencedColumnName = "id")
     private Categoria categoria;
 }

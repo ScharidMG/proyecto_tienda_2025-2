@@ -24,10 +24,8 @@ public class CategoriaController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Categoria> getById(@PathVariable Integer id) {
-        return categoriaService.getById(id)
-                .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.notFound().build());
+    public Categoria getCategoria(@PathVariable Integer id) {
+        return categoriaService.getCategoria(id);
     }
 
     @PostMapping
@@ -36,18 +34,13 @@ public class CategoriaController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Categoria> update(@PathVariable Integer id, @RequestBody Categoria categoria) {
-        return categoriaService.getById(id)
-                .map(c -> {
-                    c.setDescripcion(categoria.getDescripcion());
-                    return ResponseEntity.ok(categoriaService.save(c));
-                })
-                .orElse(ResponseEntity.notFound().build());
+    public Categoria update(@PathVariable Integer id, @RequestBody Categoria categoria) {
+        return categoriaService.updateCategoria(id, categoria);
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> delete(@PathVariable Integer id) {
-        categoriaService.delete(id);
-        return ResponseEntity.noContent().build();
+    public Categoria delete(@PathVariable Integer id) {
+        return categoriaService.delete(id);
+   
     }
 }

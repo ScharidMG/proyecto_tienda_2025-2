@@ -3,6 +3,7 @@ package com.example.demo.services;
 
 import lombok.RequiredArgsConstructor;
 
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -22,15 +23,27 @@ public class CategoriaService {
         return categoriaRepository.findAll();
     }
 
-    public Optional<Categoria> getById(Integer id) {
-        return categoriaRepository.findById(id);
+    public Categoria getCategoria(Integer id) {
+        return categoriaRepository.findById(id).orElse(null);
     }
 
     public Categoria save(Categoria categoria) {
         return categoriaRepository.save(categoria);
     }
 
-    public void delete(Integer id) {
+    public Categoria delete(Integer id) {
+    	Categoria categoria = categoriaRepository.findById(id).orElse(null);
+        
         categoriaRepository.deleteById(id);
+        
+        return categoria;
+    }
+    
+    public Categoria updateCategoria(Integer id, Categoria categoriaParam) {
+        Categoria categoriaActual = categoriaRepository.findById(id).orElse(null);
+       
+        BeanUtils.copyProperties(categoriaParam, categoriaActual, "id");
+        categoriaRepository.save(categoriaActual);
+        return categoriaActual;
     }
 }
