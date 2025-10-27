@@ -1,6 +1,7 @@
 package com.example.demo.models;
 
-import java.util.Date;
+import java.time.LocalDate;
+import java.util.List;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
@@ -17,12 +18,17 @@ public class Venta {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-	private Date fecha;
+	private LocalDate fecha;
     
-	private double total;
+	private Double total;
 
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "cliente_id", nullable = false)
     @JsonIgnoreProperties({"ventas"})
     private Cliente cliente;
+    
+    @OneToMany(mappedBy = "venta", cascade = CascadeType.ALL)
+    @JsonIgnoreProperties({"venta"})
+    private List<ProductoVenta> productos;
+
 }

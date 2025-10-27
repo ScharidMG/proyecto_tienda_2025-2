@@ -1,5 +1,6 @@
 package com.example.demo.controllers;
 
+import com.example.demo.dto.VentaRequestDto;
 import com.example.demo.models.Venta;
 import com.example.demo.services.VentaService;
 
@@ -10,6 +11,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/ventas")
+@CrossOrigin(origins = "*")
 public class VentaController {
 
     @Autowired
@@ -26,9 +28,9 @@ public class VentaController {
     }
 
     @PostMapping
-    public Venta postVenta(@RequestBody Venta venta) {
-        return ventaService.save(venta);
-    }
+	public String postVenta(@RequestBody VentaRequestDto ventaDto) {
+		return ventaService.registrarVenta(ventaDto);
+	}
 
     @PutMapping("/{id}")
     public Venta putVenta(@PathVariable("id") Integer id, @RequestBody Venta venta) {
